@@ -1,15 +1,17 @@
 <%- include('../includes/head.ejs') %>
-<link rel="stylesheet" href="css/forms.css">
-<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/auth.css">
 </head>
 
 <body>
   <%- include('../includes/navigation.ejs') %>
   <main class="form-container">
-    <% if (errorMessage && errorMessage.length > 0) { %>
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
     <div class="user-message user-message--error"><%= errorMessage %></div>
     <% } %>
-    <h1>Login</h1>
+    <div class="centered">
+      <h1>Login</h1>
+    </div>
     <form class="login-form" action="/login" method="POST">
       <div class="form-control">
         <label for="email">Email</label>
@@ -22,8 +24,12 @@
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <button type="submit">Login</button>
     </form>
+    <br>
     <div class="centered">
-      <a href="/reset">Forgot Password?</a>
+      <a href="/signup" class="btn">Don't have an account? Sign Up</a>
+      <br>
+      <br>
+      <a href="/reset" class="btn">Forgot Password?</a>
     </div>
   </main>
   <%- include('../includes/end.ejs') %>

@@ -1,12 +1,12 @@
 <%- include('../includes/head.ejs') %>
-<link rel="stylesheet" href="css/forms.css">
-<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/auth.css">
 </head>
 
 <body>
   <%- include('../includes/navigation.ejs') %>
   <main class="form-container">
-<% if (errorMessage && errorMessage.length > 0) { %>
+<% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
       <div class="user-message user-message--error"><%= errorMessage %></div>
     <% } %>
     <form class="login-form" action="/reset" method="POST">

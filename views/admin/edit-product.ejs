@@ -7,7 +7,7 @@
   <%- include('../includes/navigation.ejs') %>
 
   <main>
-    <% if (errorMessage && errorMessage.length > 0) { %>
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
     <div class="user-message user-message--error"><%= errorMessage %></div>
     <% } %>
     <form class="product-form" action="/admin/<% if (editing) { %>edit-product<% } else { %>add-product<% } %>" method="POST" enctype="multipart/form-data">

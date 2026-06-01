@@ -13,6 +13,7 @@ const multer = require("multer");
 const helmet = require("helmet");
 const compression = require("compression");
 const morgan = require("morgan");
+const methodOverride = require("method-override");
 
 const errorController = require("./controllers/error");
 const User = require("./models/user");
@@ -86,6 +87,9 @@ app.use(
     store: store,
   }),
 );
+
+/* ---------------- METHOD OVERRIDE ---------------- */
+app.use(methodOverride("_method"));
 
 /* ---------------- MULTER (IMPORTANT: AFTER SESSION) ---------------- */
 app.use(multer({ storage: fileStorage, fileFilter }).single("image"));

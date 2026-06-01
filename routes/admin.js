@@ -37,7 +37,6 @@ router.post(
   isAuth,
   [
     body("title").isString().isLength({ min: 3 }).trim(),
-    body("imageUrl").isURL(),
     body("price").isFloat(),
     body("description").isLength({ min: 5, max: 400 }).trim(),
   ],
@@ -45,6 +44,6 @@ router.post(
 );
 
 // // /admin/delete-product => DELETE
-router.delete("/product/:productId", isAuth, adminController.deleteProduct);
+router.post("/product/:productId", isAuth, adminController.deleteProduct);
 
 module.exports = router;
